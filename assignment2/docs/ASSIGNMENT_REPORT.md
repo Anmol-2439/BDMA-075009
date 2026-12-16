@@ -3,20 +3,22 @@
 **Student:** Anmol  
 **Roll number:** 075009  
 **Course:** Database Management Systems  
-**Dataset:** IMDb rated titles — matched sample of 100,000 titles  
+**Dataset:** IMDb rated titles — cleaned sample documented as 100,000 titles  
 **Technology:** MongoDB aggregation framework
 
 ## 1. Introduction
 
-The objective of this assignment is to demonstrate how MongoDB queries and aggregation pipelines can convert a structured dataset into practical business insights. The IMDb dataset contains title-level information for movies and television series, including content type, genres, runtime categories, audience ratings and vote counts.
+The objective of this assignment is to demonstrate how MongoDB queries and aggregation pipelines can convert structured data into practical business insights. The intended IMDb dataset contains title-level information for movies and television series, including content type, genres, runtime categories, audience ratings and vote counts.
 
 The analysis addresses two business problems relevant to an entertainment platform or content acquisition company: genre portfolio planning and content format/runtime planning.
 
-The dataset is reused from the public [IMDb BDMA project repository](https://github.com/chalischirag/project), which documents a 100,000-title matched sample. The underlying source is IMDb's [Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/).
+The intended cleaned dataset is attributed to the [IMDb BDMA project repository](https://github.com/chalischirag/project), with the underlying source from [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/).
+
+**Dataset availability limitation:** The source repository's cleaned-data README currently says that `imdb_cleaned.json` is expected to be exported from MongoDB Compass and that the dataset file upload is pending. The actual JSON/ZIP data file is not available in that public folder at the time of writing. The source data dictionary documents the intended 100,000-title collection, but the collection must be obtained from the project owner before this assignment's queries can be executed against the actual data. Accordingly, the reference figures below are not claimed as this student's own execution results.
 
 ## 2. Dataset overview
 
-The source project documents 100,000 rated titles: 75,257 movies and 24,743 TV series. The cleaned data contains the fields required for the analysis: `titleType`, `genres`, `runtimeCategory`, `averageRating` and `numVotes`.
+The source project's documentation describes an expected sample of 100,000 rated titles, including 75,257 movies and 24,743 TV series. The data dictionary identifies the fields used here: `titleType`, `genres`, `runtimeCategory`, `averageRating` and `numVotes`.
 
 IMDb ratings are used as a proxy for audience satisfaction, while vote counts are used as a proxy for engagement. Neither measure is equivalent to actual viewing hours, subscriptions, revenue or profit.
 
@@ -43,7 +45,7 @@ The aggregation pipeline:
 5. Excludes genres with fewer than 500 titles to reduce the influence of very small groups.
 6. Sorts the remaining genres by average rating.
 
-### 3.4 Findings from the source dataset's saved analysis
+### 3.4 Reference observations in the source project's saved analysis
 
 The source repository's saved genre analysis reports:
 - Documentary: average rating 7.19 across 15,144 title–genre records.
@@ -53,7 +55,7 @@ The source repository's saved genre analysis reports:
 - Animation: average rating 6.69, average votes 5,279, and 3,846 title–genre records.
 - Drama is the largest genre group, with 40,749 title–genre records.
 
-These figures are reference observations from the saved outputs in the source project. Run the Assignment 2 pipeline against the imported collection to reproduce and verify the results in your own MongoDB environment.
+These are reference observations copied from saved outputs in the source project. They must be reproduced by running the supplied pipeline against the actual imported source collection before being presented as the student's own results.
 
 ### 3.5 Business recommendation
 
@@ -85,14 +87,14 @@ The aggregation pipeline:
 
 A second aggregation compares movies and TV series at the overall format level.
 
-### 4.4 Findings from the source dataset's saved analysis
+### 4.4 Reference observations in the source project's saved analysis
 
 The source repository's saved runtime analysis reports:
 - Movies in the 121–180 minute band: 6,940 titles, average rating 6.51, average votes 14,665 and 11.51% rated at least 8.
 - TV series in the 40–89 minute band: 5,471 titles, average rating 6.78, average votes 4,211 and 16.29% rated at least 8.
 - TV series in the under-40-minute band: 6,453 titles, average rating 6.82 and 19.39% rated at least 8.
 
-These figures are reference observations from the saved outputs in the source project. Run the Assignment 2 pipeline against the imported collection to reproduce and verify the results in your own MongoDB environment.
+These are reference observations from saved outputs in the source project. They must be reproduced by running the supplied pipeline against the actual imported source collection before being presented as the student's own results.
 
 ### 4.5 Business recommendation
 
@@ -112,10 +114,11 @@ The findings should be treated as hypotheses for business testing rather than de
 
 The complete runnable queries are in [`scripts/01_business_analysis.js`](../scripts/01_business_analysis.js). The script is read-only and prints the actual outputs returned by MongoDB.
 
-After importing the cleaned dataset:
-1. Run the script in `IMDb_BDMA`.
-2. Save the terminal output for both business problems.
-3. Capture MongoDB Compass screenshots showing the collection document count and aggregation results.
-4. Add the screenshots and unedited output files to the `results/` folder.
+Before execution, obtain the actual `imdb_cleaned.json` export from the source project owner; the public cleaned-data folder currently marks the upload as pending. Then:
+1. Import the JSON into `IMDb_BDMA.imdb_cleaned`.
+2. Run the script from the repository root.
+3. Save the actual terminal output for both business problems.
+4. Capture MongoDB Compass screenshots showing the collection document count and aggregation results.
+5. Add the screenshots and unedited output files to the `results/` folder.
 
 Do not treat the source repository's reference outputs as proof that the queries have been executed in the student's own environment.

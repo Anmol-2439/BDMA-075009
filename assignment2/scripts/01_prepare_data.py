@@ -97,6 +97,19 @@ def main():
     # Extended JSON makes invoiceDate a BSON Date when imported by mongoimport.
     with JSONL.open("w", encoding="utf-8") as output:
         for record in clean.to_dict(orient="records"):
+            # Pandas may convert None in mixed object columns back to NaN.
+            # Normalise every scalar missing/non-finite value before strict JSON export.
+            for field, value in list(record.items()):
+                if value is None:
+                    continue
+                try:
+                    missing = pd.isna(value)
+                except (TypeError, ValueError):
+                    missing = False
+                if isinstance(missing, (bool, np.bool_)) and missing:
+                    record[field] = None
+                elif isinstance(value, (float, np.floating)) and not np.isfinite(value):
+                    record[field] = None
             record["invoiceDate"] = {"$date": record["invoiceDate"] + "Z"}
             output.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
 

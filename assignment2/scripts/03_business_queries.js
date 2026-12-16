@@ -116,14 +116,15 @@ printjson({ globalTotal: totalSales, groupedByCountry: countryReconciliation });
 // Numerator = isCancellation true; denominator = all invoice-line docs in group.
 // This is a line-based proxy, not an invoice-level probability or monetary loss.
 function ratePipeline(groupField, minLines, limit) {
+  const groupStage = {
+    _id: groupField,
+    totalLines: { $sum: 1 },
+    flaggedLines: { $sum: { $cond: ["$isCancellation", 1, 0] } }
+  };
+  if (groupField === "$stockCode") groupStage.description = { $first: "$description" };
   return [
     { $match: { invoiceDate: { $gte: start, $lt: end } } },
-    { $group: {
-        _id: groupField,
-        totalLines: { $sum: 1 },
-        flaggedLines: { $sum: { $cond: ["$isCancellation", 1, 0] } },
-        description: { $first: "$description" }
-    }},
+    { $group: groupStage },
     { $match: { totalLines: { $gte: minLines } } },
     { $set: {
         flaggedLineRatePct: {

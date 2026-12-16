@@ -168,18 +168,23 @@ print("\n========== FULL COLLECTION RECONCILIATION ==========");
 printjson({ collectionCount: c.countDocuments({}), sumOfCountryLines: allCountryLines });
 
 // Rate sanity check.
-const invalidRateGroups = c.aggregate([
-  { $group: {
-      _id: "$country",
-      totalLines: { $sum: 1 },
-      flaggedLines: { $sum: { $cond: ["$isCancellation", 1, 0] } }
-  }},
-  { $match: { $expr: { $gt: ["$flaggedLines", "$totalLines"] } } },
-  { $count: "invalidGroups" }
-]).toArray();
+function countInvalidRateGroups(groupField) {
+  return c.aggregate([
+    { $group: {
+        _id: groupField,
+        totalLines: { $sum: 1 },
+        flaggedLines: { $sum: { $cond: ["$isCancellation", 1, 0] } }
+    }},
+    { $match: { $expr: { $gt: ["$flaggedLines", "$totalLines"] } } },
+    { $count: "invalidGroups" }
+  ]).toArray();
+}
 
 print("\n========== RATE SANITY CHECK ==========");
-printjson({ groupsWithFlaggedLinesAboveTotal: invalidRateGroups });
+printjson({
+  productGroupsWithFlaggedLinesAboveTotal: countInvalidRateGroups("$stockCode"),
+  countryGroupsWithFlaggedLinesAboveTotal: countInvalidRateGroups("$country")
+});
 
 // Explain statistics depend on MongoDB version, hardware and index state.
 print("\n========== EXPLAIN EXECUTION STATS — PROBLEM 1 ==========");

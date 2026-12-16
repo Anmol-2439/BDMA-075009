@@ -108,4 +108,6 @@ jobs:
             assignment2/results/cleaning_output.txt
             assignment2/results/load_validation.txt
             assignment2/results/mongosh_output.txt
+            assignment2/results/analysis_results.md
+            assignment2/docs/ASSIGNMENT_REPORT.md
           if-no-files-found: error

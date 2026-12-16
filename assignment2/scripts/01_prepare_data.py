@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import json
+import math
 import pandas as pd
 import numpy as np
 
@@ -27,6 +28,25 @@ def clean_text(value):
         return None
     value = str(value).strip()
     return value or None
+
+def json_safe(value):
+    """Convert pandas/NumPy scalars to strict JSON-safe Python values."""
+    if value is None or value is pd.NA or value is pd.NaT:
+        return None
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, (np.floating, float)):
+        number = float(value)
+        return number if math.isfinite(number) else None
+    if isinstance(value, np.bool_):
+        return bool(value)
+    try:
+        missing = pd.isna(value)
+        if isinstance(missing, (bool, np.bool_)) and missing:
+            return None
+    except (TypeError, ValueError):
+        pass
+    return value
 
 def main():
     if not RAW.exists():
@@ -97,19 +117,9 @@ def main():
     # Extended JSON makes invoiceDate a BSON Date when imported by mongoimport.
     with JSONL.open("w", encoding="utf-8") as output:
         for record in clean.to_dict(orient="records"):
-            # Pandas may convert None in mixed object columns back to NaN.
-            # Normalise every scalar missing/non-finite value before strict JSON export.
-            for field, value in list(record.items()):
-                if value is None:
-                    continue
-                try:
-                    missing = pd.isna(value)
-                except (TypeError, ValueError):
-                    missing = False
-                if isinstance(missing, (bool, np.bool_)) and missing:
-                    record[field] = None
-                elif isinstance(value, (float, np.floating)) and not np.isfinite(value):
-                    record[field] = None
+            # Final scalar-level conversion prevents pandas/NumPy NaN or infinity
+            # from reaching the strict Extended JSON writer.
+            record = {field: json_safe(value) for field, value in record.items()}
             record["invoiceDate"] = {"$date": record["invoiceDate"] + "Z"}
             output.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
 

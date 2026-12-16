@@ -6,8 +6,9 @@ After downloading and preparing the dataset and importing it into MongoDB, run t
     python assignment2/scripts/01_prepare_data.py > assignment2/results/cleaning_output.txt
     mongosh dbms_assignment2 assignment2/scripts/02_load_data.js > assignment2/results/load_validation.txt 2>&1
     mongosh dbms_assignment2 assignment2/scripts/03_business_queries.js > assignment2/results/mongosh_output.txt 2>&1
+python assignment2/scripts/04_finalize_report.py
 
-Copy the generated quality_report.json into this folder after checking it, then populate the result and interpretation fields in docs/ASSIGNMENT_REPORT.md.
+Copy the generated quality_report.json into this folder after checking it. The finalizer creates analysis_results.md and fills the result and interpretation fields in docs/ASSIGNMENT_REPORT.md from the actual MongoDB output.
 
 Do not commit outputs until you have checked that:
 - the cleaning reconciliation is true;

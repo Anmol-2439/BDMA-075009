@@ -60,7 +60,7 @@ jobs:
         run: |
           docker run --rm --network host \
             -v "$GITHUB_WORKSPACE:/work" -w /work \
-            mongodb/mongodb-database-tools:100.12.2 \
+            mongodb/mongodb-database-tools:100.20.1 \
             mongoimport --host 127.0.0.1 --port 27017 \
               --drop --db dbms_assignment2 --collection retail_lines \
               --file assignment2/data/processed/online_retail_clean.jsonl

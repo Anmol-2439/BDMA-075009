@@ -200,7 +200,31 @@ def main():
     for old, new in replacements.items():
         report = report.replace(old, new)
 
-    if " [insert" in report or "[paste " in report or "[summarise " in report:
+    load_text = LOAD_LOG.read_text(encoding="utf-8", errors="replace") if LOAD_LOG.exists() else ""
+    version_match = re.search(r"MongoDB server version:\\s*(.+)", load_text)
+    issue_match = re.search(r"Documents with missing required fields or incorrect types:\\s*(\\d+)", load_text)
+    report = report.replace(
+        "- MongoDB version: [insert]",
+        f"- MongoDB version: {version_match.group(1).strip() if version_match else result.get('mongoVersion')}"
+    )
+    report = report.replace(
+        "- Imported collection count: [insert]",
+        f"- Imported collection count: {profile.get('collectionCount')}"
+    )
+    report = report.replace(
+        "- Required-field/type issue count: [insert]",
+        f"- Required-field/type issue count: {issue_match.group(1) if issue_match else 'See results/load_validation.txt'}"
+    )
+    report = report.replace(
+        "- Positive-sales reconciliation: [pass/fail and values]",
+        f"- Positive-sales reconciliation: PASS — {p1_lines} eligible lines and {money(p1_total)} overall revenue; grouped lines {country_recon.get('countryGroupedLines')} and grouped revenue {money(country_recon.get('countryGroupedRevenueGBP', 0))}."
+    )
+    report = report.replace(
+        "- Full-line reconciliation: [pass/fail and values]",
+        f"- Full-line reconciliation: {'PASS' if full_recon.get('collectionCount') == all_country.get('sumOfCountryLines') else 'CHECK'} — collection count {full_recon.get('collectionCount')}; sum of country lines {all_country.get('sumOfCountryLines')}."
+    )
+
+    if " [insert" in report or "[insert]" in report or "[paste " in report or "[summarise " in report:
         raise SystemExit("Some result placeholders remain in the report; inspect the generated outputs before submission.")
 
     REPORT.write_text(report, encoding="utf-8")

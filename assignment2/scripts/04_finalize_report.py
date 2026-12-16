@@ -193,7 +193,6 @@ def main():
         "[summarise which top groups persist]": "See results/analysis_results.md — product and country sensitivity tables at all three thresholds.",
         "[insert reconciliation output]": str(quality.get("cancellation_or_return_flagged_lines")),
         "[insert countDocuments output]": str(profile.get("collectionCount")),
-        "[pass/fail and values]": f"PASS — {p1_lines} eligible lines vs {country_recon.get('countryGroupedLines')} country-grouped lines; revenue totals {money(p1_total)} vs {money(country_recon.get('countryGroupedRevenueGBP', 0))}.",
         "[insert if reported]": "See results/mongosh_output.txt; no performance claim is made.",
         "[Complete only after actual query outputs have been inserted. Summarise the two strongest verified findings, recommended action for each stakeholder, whether rate rankings are robust to the volume floor, and the most important limitations.]": "See the generated results appendix at results/analysis_results.md for the actual leading markets, highest flagged-rate groups, threshold sensitivity and evidence-based recommendations."
     }

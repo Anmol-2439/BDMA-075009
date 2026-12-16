@@ -201,8 +201,8 @@ def main():
         report = report.replace(old, new)
 
     load_text = LOAD_LOG.read_text(encoding="utf-8", errors="replace") if LOAD_LOG.exists() else ""
-    version_match = re.search(r"MongoDB server version:\\s*(.+)", load_text)
-    issue_match = re.search(r"Documents with missing required fields or incorrect types:\\s*(\\d+)", load_text)
+    version_match = re.search(r"MongoDB server version:\s*(.+)", load_text)
+    issue_match = re.search(r"Documents with missing required fields or incorrect types:\s*(\d+)", load_text)
     report = report.replace(
         "- MongoDB version: [insert]",
         f"- MongoDB version: {version_match.group(1).strip() if version_match else result.get('mongoVersion')}"

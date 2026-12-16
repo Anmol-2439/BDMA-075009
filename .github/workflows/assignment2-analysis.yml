@@ -2,6 +2,9 @@ name: Assignment 2 — Run MongoDB analysis
 
 on:
   workflow_dispatch:
+  push:
+    paths-ignore:
+      - "assignment2/results/**"
 
 permissions:
   contents: write

@@ -9,6 +9,7 @@ collection.createIndex({ country: 1, invoiceDate: 1 });
 collection.createIndex({ isCancellation: 1, stockCode: 1 });
 collection.createIndex({ invoiceDate: 1, quantity: 1, unitPrice: 1 });
 
+print("MongoDB server version: " + db.version());
 print("=== COLLECTION COUNT ===");
 print(collection.countDocuments({}));
 

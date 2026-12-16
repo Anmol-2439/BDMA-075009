@@ -44,7 +44,8 @@ const countryRevenue = [
 ];
 
 print("\n========== PROBLEM 1A: TOP COUNTRIES BY REVENUE ==========");
-printjson(c.aggregate(countryRevenue, { allowDiskUse: true }).toArray());
+const problem1A = c.aggregate(countryRevenue, { allowDiskUse: true }).toArray();
+printjson(problem1A);
 
 const totalSales = c.aggregate([
   { $match: eligibleSales },
@@ -88,7 +89,8 @@ const revenueShare = [
 ];
 
 print("\n========== PROBLEM 1C: REVENUE SHARE ==========");
-printjson(c.aggregate(revenueShare, { allowDiskUse: true }).toArray());
+const problem1C = c.aggregate(revenueShare, { allowDiskUse: true }).toArray();
+printjson(problem1C);
 
 const countryReconciliation = c.aggregate([
   { $match: eligibleSales },
@@ -141,21 +143,27 @@ function ratePipeline(groupField, minLines, limit) {
 }
 
 print("\n========== PROBLEM 2A: PRODUCTS AT 100-LINE FLOOR ==========");
-printjson(c.aggregate(ratePipeline("$stockCode", 100, 20), { allowDiskUse: true }).toArray());
+const problem2A = c.aggregate(ratePipeline("$stockCode", 100, 20), { allowDiskUse: true }).toArray();
+printjson(problem2A);
 
 print("\n========== PROBLEM 2B: COUNTRIES AT 100-LINE FLOOR ==========");
-printjson(c.aggregate(ratePipeline("$country", 100, 20), { allowDiskUse: true }).toArray());
+const problem2B = c.aggregate(ratePipeline("$country", 100, 20), { allowDiskUse: true }).toArray();
+printjson(problem2B);
 
 print("\n========== THRESHOLD SENSITIVITY — PRODUCTS ==========");
+const productSensitivity = {};
 for (const floor of [50, 100, 200]) {
   print("Minimum product lines = " + floor);
-  printjson(c.aggregate(ratePipeline("$stockCode", floor, 10), { allowDiskUse: true }).toArray());
+  productSensitivity[floor] = c.aggregate(ratePipeline("$stockCode", floor, 10), { allowDiskUse: true }).toArray();
+  printjson(productSensitivity[floor]);
 }
 
 print("\n========== THRESHOLD SENSITIVITY — COUNTRIES ==========");
+const countrySensitivity = {};
 for (const floor of [50, 100, 200]) {
   print("Minimum country lines = " + floor);
-  printjson(c.aggregate(ratePipeline("$country", floor, 10), { allowDiskUse: true }).toArray());
+  countrySensitivity[floor] = c.aggregate(ratePipeline("$country", floor, 10), { allowDiskUse: true }).toArray();
+  printjson(countrySensitivity[floor]);
 }
 
 // Full collection reconciliation: each document belongs to one country group.
@@ -181,11 +189,35 @@ function countInvalidRateGroups(groupField) {
 }
 
 print("\n========== RATE SANITY CHECK ==========");
-printjson({
+const rateSanity = {
   productGroupsWithFlaggedLinesAboveTotal: countInvalidRateGroups("$stockCode"),
   countryGroupsWithFlaggedLinesAboveTotal: countInvalidRateGroups("$country")
-});
+};
+printjson(rateSanity);
 
 // Explain statistics depend on MongoDB version, hardware and index state.
 print("\n========== EXPLAIN EXECUTION STATS — PROBLEM 1 ==========");
 printjson(c.explain("executionStats").aggregate(countryRevenue, { allowDiskUse: true }));
+
+
+const resultBundle = {
+  mongoVersion: db.version(),
+  profile: {
+    collectionCount: c.countDocuments({}),
+    flaggedLineCount: c.countDocuments({ isCancellation: true })
+  },
+  problem1A,
+  problem1B: totalSales,
+  problem1C,
+  problem2A,
+  problem2B,
+  productSensitivity,
+  countrySensitivity,
+  countryReconciliation,
+  fullLineReconciliation: {
+    collectionCount: c.countDocuments({}),
+    sumOfCountryLines: allCountryLines
+  },
+  rateSanity
+};
+print("ASSIGNMENT2_RESULTS_JSON:" + JSON.stringify(resultBundle));

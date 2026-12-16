@@ -1,1 +1,0 @@
-Download Online Retail.xlsx using scripts/00_download_dataset.py or from the official UCI dataset page: https://archive.ics.uci.edu/dataset/352/online-retail. The raw workbook is excluded from Git to avoid committing the 22.6 MB source file. Preserve it unchanged locally.

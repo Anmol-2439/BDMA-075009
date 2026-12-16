@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 import pandas as pd
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "Online Retail.xlsx"
@@ -56,8 +57,8 @@ def main():
 
     missing_invoice = frame["invoiceNo"].isna()
     missing_stock = frame["stockCode"].isna()
-    bad_quantity = quantity.isna()
-    bad_price = unit_price.isna() | (unit_price < 0)
+    bad_quantity = quantity.isna() | ~np.isfinite(quantity)
+    bad_price = unit_price.isna() | ~np.isfinite(unit_price) | (unit_price < 0)
     bad_date = invoice_date.isna()
 
     invalid_mask = missing_invoice | missing_stock | bad_quantity | bad_price | bad_date

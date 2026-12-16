@@ -24,7 +24,7 @@ const genrePipeline = [
   {
     $match: {
       averageRating: { $type: "number" },
-      numVotes: { $type: "number" },
+      numVotes: { $gt: 0 },
       genres: { $type: "array", $ne: [] }
     }
   },

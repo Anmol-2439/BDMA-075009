@@ -88,3 +88,21 @@ The dataset is synthetic. Cleaning statistics should be taken from the output of
 4. Run the cleaning script and discuss rejected/standardised records.
 5. Demonstrate filters, projections, sorting, counts, aggregation, and explain output.
 6. Conclude with how the database supports stock visibility and replenishment decisions.
+
+
+---
+
+## Assignment 2 — Two Business Problems, Analysed With Queries
+
+Assignment 2 is maintained in the **assignment2/** folder and uses the UCI Online Retail dataset, which is different from the footwear dataset used in Assignment 1.
+
+- [Assignment 2 README and run instructions](assignment2/README.md)
+- [Full Assignment 2 report](assignment2/docs/ASSIGNMENT_REPORT.md)
+- [Data dictionary and record model](assignment2/docs/DATA_DICTIONARY.md)
+- [Data-quality checklist](assignment2/docs/DATA_QUALITY.md)
+- [MongoDB aggregation pipelines](assignment2/scripts/03_business_queries.js)
+- [Results and execution-evidence instructions](assignment2/results/README.md)
+
+The Assignment 2 workflow includes a reproducible UCI download, Python cleaning and validation, MongoDB import, two business analyses, source/query reconciliation, and 50/100/200-line threshold sensitivity checks.
+
+**Submission note:** run the scripts locally and commit the generated, verified cleaning report and MongoDB outputs before treating Assignment 2 as fully evidenced. The raw workbook and generated working files are excluded from Git. AI assistance is disclosed in assignment2/README.md.

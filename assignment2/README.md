@@ -19,6 +19,7 @@ This is the individual Assignment 2 submission. It uses a dataset different from
 - scripts/01_prepare_data.py — cleans the workbook and writes MongoDB Extended JSON plus a quality report.
 - scripts/02_load_data.js — creates indexes and validates the MongoDB collection.
 - scripts/03_business_queries.js — runs both analyses, reconciliations, threshold sensitivity and explain statistics.
+- scripts/04_finalize_report.py — converts verified outputs into an executed results appendix and fills the report's result fields.
 - results/README.md — instructions for saving actual query outputs.
 - data/raw/ — source workbook downloaded locally; not committed.
 - data/processed/ — generated data and cleaning evidence; not committed.
@@ -58,7 +59,11 @@ This creates:
     mkdir -p assignment2/results
     mongosh dbms_assignment2 assignment2/scripts/03_business_queries.js > assignment2/results/mongosh_output.txt 2>&1
 
-Review the output and complete the result and interpretation fields in the report before submitting.
+Generate the final report and results appendix:
+
+    python assignment2/scripts/04_finalize_report.py
+
+This reads the verified cleaning report and machine-readable MongoDB output, writes results/analysis_results.md, and fills the result fields in docs/ASSIGNMENT_REPORT.md. Review the generated interpretation and limitations before submitting.
 
 ## Analytical definitions
 - Positive-sales revenue (GBP): sum of quantity × unit price for positive-quantity, positive-price, non-cancellation lines.
@@ -83,6 +88,7 @@ A workflow is included at .github/workflows/assignment2-analysis.yml. Open the r
 2. Runs the Python cleaning and quality checks.
 3. Starts a MongoDB 7 service and imports the prepared invoice lines.
 4. Executes both aggregation analyses, reconciliation checks, sensitivity tests and explain statistics.
-5. Commits the generated quality report and MongoDB console outputs to assignment2/results/ and uploads them as a workflow artifact.
+5. Generates the executed results appendix and fills the report from the verified output.
+6. Commits the quality report, query outputs and completed report to assignment2/results/ and assignment2/docs/, and uploads the execution logs as a workflow artifact.
 
 The workflow needs GitHub Actions to be enabled and the repository's Actions permissions to allow workflow commits. If the run fails, inspect the failed step in the Actions log; do not treat an unsuccessful run as verified evidence.

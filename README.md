@@ -1,5 +1,12 @@
 # Footwear Retail & Inventory Management with MongoDB
 
+## Assignment details
+
+- **Subject:** Database Management Systems (DBMS)
+- **Institution:** FORE School of Management
+- **Student name:** Anmol
+- **Roll number:** 075009
+
 A practical MongoDB Basics and Data Preparation project using a reproducible **synthetic footwear retail dataset**. The project demonstrates document modelling, references between collections, data-quality checks, cleaning, validation, CRUD operations, aggregation, and relationship-aware queries.
 
 > **Data notice:** All names, products, prices, quantities, dates, customers, suppliers, and transactions in this repository are fictional and generated for academic demonstration. They are not actual business records.

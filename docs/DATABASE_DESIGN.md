@@ -1,5 +1,10 @@
 # Database Design — Footwear Retail & Inventory Management
 
+**Subject:** Database Management Systems (DBMS)  
+**Institution:** FORE School of Management  
+**Student name:** Anmol  
+**Roll number:** 075009
+
 ## 1. Domain and scope
 
 The chosen domain is a multi-category footwear retailer selling casual shoes, sports shoes, sandals, formal shoes, and slippers. The database supports product master data, supplier details, customer details, stock by size and location, and customer orders. The main operational objective is to improve product and size-level stock visibility and reduce errors caused by inconsistent master data.

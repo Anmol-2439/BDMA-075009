@@ -1,0 +1,8 @@
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+results/*.json
+results/*.txt
+results/*.csv
+.env

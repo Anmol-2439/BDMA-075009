@@ -20,6 +20,7 @@ A footwear retailer manages products across categories, brands, sizes, suppliers
 - `scripts/04_queries.js` — 10 query/aggregation examples, explain plan and isolated CRUD demo.
 - `docs/DATABASE_DESIGN.md` — entities, relationships, document granularity, embedding/referencing decisions.
 - `docs/DATA_DICTIONARY.md` — field meaning, BSON type, unit, allowed values and missing-value rules.
+- `docs/SAMPLE_DOCUMENTS.md` — representative documents for all five clean collections.
 - `docs/DATA_QUALITY_REPORT.md` — cleaning policy and observed results.
 - `results/EXECUTION_RESULTS.md` — verified counts and representative query outputs from the connected Atlas database.
 

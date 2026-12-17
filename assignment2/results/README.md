@@ -1,21 +1,22 @@
 # Assignment 2 — Execution Evidence
 
-**Execution status: pending source dataset and MongoDB run.**
+## Dataset is available
+The cleaned IMDb collection ZIP is available in [Chirag's source repository](https://github.com/chalischirag/project/blob/main/01_Data/Cleaned_Data/IMDb_BDMA.imdb_cleaned.zip). Download and extract it, then import the JSON into MongoDB Compass as database `IMDb_BDMA`, collection `imdb_cleaned`.
 
-Chirag's public cleaned-data folder currently says that the `imdb_cleaned.json` export is pending and does not contain the dataset file. Obtain that exact export before running the queries.
-
-After importing it into `IMDb_BDMA.imdb_cleaned`, execute:
+## Run the analysis
+From the repository root:
 
 ```bash
 mongosh "mongodb://localhost:27017/IMDb_BDMA" --file assignment2/scripts/01_business_analysis.js
 ```
 
-Save genuine outputs here:
+## Evidence checklist
+- [ ] Screenshot: imported `IMDb_BDMA.imdb_cleaned` collection and document count.
+- [ ] Screenshot: dataset profile output from the script.
+- [ ] Screenshot: Business Problem 1 genre aggregation output.
+- [ ] Screenshot: Business Problem 2 format/runtime aggregation output.
+- [ ] Save the full mongosh output as `assignment2/results/execution_output.txt`.
+- [ ] Compare local results with the upstream source-project figures and revise the report if they differ.
 
-1. `dataset_profile.txt` — total, movie and TV-series document counts.
-2. `business_problem_1_genres.txt` — complete genre aggregation output.
-3. `business_problem_2_runtime.txt` — complete format/runtime aggregation output.
-4. `compass_collection.png` — Compass view showing collection and document count.
-5. `compass_aggregation.png` — screenshot of a completed aggregation in Compass.
-
-Do not add invented output or screenshots. The report's clearly labelled reference figures are from the source project's saved analytical outputs; they are not evidence that this repository's script has been executed.
+## Integrity note
+The upstream project documents its own sample profile and exploratory findings. The report attributes those findings to the source project; they are not represented as freshly executed results from this repository. Generate and retain your own output and screenshots after running the script. Do not fabricate screenshots or output.

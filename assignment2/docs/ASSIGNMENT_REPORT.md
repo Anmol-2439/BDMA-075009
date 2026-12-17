@@ -54,7 +54,9 @@ For a content-acquisition or streaming-platform manager, which genres combine au
 ### Stakeholder and decision
 - **Stakeholder:** Head of Content Acquisition / Portfolio Strategy.
 - **Decision:** Identify genres for continued investment, selective pilots or additional discovery campaigns.
-- **Metrics:** title count, average rating, average votes, total votes and vote-weighted rating.
+- **Population:** all sampled movie and TV-series records with a valid numeric rating, positive vote count and at least one genre; a multi-genre title contributes to each listed genre.
+- **Period:** cross-sectional 100,000-title sample; source snapshot/extraction date is undocumented. No current-year or trend claim is made.
+- **Metrics:** title count (titles per genre), average rating (1–10 points), average votes (votes/title), total votes (votes) and vote-weighted rating (1–10 points).
 
 ### Method
 The aggregation filters to numeric ratings, positive vote counts and a non-empty genre array. It then unwinds genres so a multi-genre title contributes to each applicable genre, groups by genre and calculates volume and engagement/satisfaction metrics.
@@ -96,7 +98,9 @@ For a production or commissioning manager, how do movie and TV-series ratings an
 ### Stakeholder and decision
 - **Stakeholder:** Content Production / Commissioning Head.
 - **Decision:** Inform runtime and format hypotheses used in future production briefs and commissioning pilots.
-- **Metrics:** title count, average rating, average votes, high-rated title count, high-rated share and total votes.
+- **Population:** sampled movie and TV-series records with numeric ratings from 0–10 and non-negative vote counts; runtime bands include an Unknown group where runtime category is missing.
+- **Period:** the same cross-sectional sample; source snapshot/extraction date is undocumented. `startYear` is a title release/start year, not the date the record was observed.
+- **Metrics:** title count (titles), average rating (1–10 points), average votes (votes/title), high-rated title count (titles with rating >= 8.0), high-rated share (percent of titles in the same group) and total votes (votes).
 
 ### Method
 The pipeline filters to movies and TV series with numeric ratings and vote counts. It groups by both `titleType` and `runtimeCategory`, then calculates:

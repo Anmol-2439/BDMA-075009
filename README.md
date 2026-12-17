@@ -13,6 +13,7 @@
 - [Project README and run instructions](assignment1/README.md)
 - [Database design](assignment1/docs/DATABASE_DESIGN.md)
 - [Data dictionary](assignment1/docs/DATA_DICTIONARY.md)
+- [Sample MongoDB documents](assignment1/docs/SAMPLE_DOCUMENTS.md)
 - [Data quality report](assignment1/docs/DATA_QUALITY_REPORT.md)
 - [Execution results](assignment1/results/EXECUTION_RESULTS.md)
 

@@ -1,7 +1,9 @@
 # Assignment 2 — Verified Dataset Profile and Results
 
 **Input file:** `IMDb_BDMA.imdb_cleaned.json` uploaded for this assignment  
-**Verification method:** direct inspection and independent aggregation of the uploaded JSON records  
+**Verification method:** direct inspection and independent aggregation of the uploaded JSON records
+**File size:** 39,129,755 bytes
+**SHA-256:** `bda444cd1cd2fe4fbc996d675759ec917e9ba895588093657bb0affa4cae5535`  
 **Important:** these are verified calculations on the supplied dataset, not a captured MongoDB shell/Atlas execution. Run `scripts/01_business_analysis.js` in MongoDB and save its terminal output separately.
 
 ## 1. Dataset profile
@@ -21,6 +23,9 @@
 | Ratings outside 0–10 | 0 |
 | Negative vote counts | 0 |
 | Non-array non-null genre values | 0 |
+| Empty genre arrays | 0 |
+| Non-positive runtime values | 0 |
+| Invalid `isAdult` values (not 0 or 1) | 0 |
 | Unsupported title types | 0 |
 
 The dataset contains the documented 13 fields: `_id`, `tconst`, `titleType`, `primaryTitle`, `originalTitle`, `isAdult`, `startYear`, `endYear`, `runtimeMinutes`, `genres`, `averageRating`, `numVotes`, and `runtimeCategory`.
@@ -78,4 +83,4 @@ mongosh "$MONGODB_URI/IMDb_BDMA" --file assignment2/scripts/01_business_analysis
 
 Compare the MongoDB output with the tables above. Small differences may arise from rounding; material differences should be investigated before submission. Save the actual MongoDB terminal output as `execution_output.txt` and add screenshots of the import, validation and both business-problem outputs.
 
-**Provenance:** IMDb non-commercial datasets, as described in [IMDb's dataset documentation](https://developer.imdb.com/non-commercial-datasets/) and the upstream [IMDb project repository](https://github.com/chalischirag/project). The uploaded JSON was the input to the independent calculations above. The original source snapshot date is not documented.
+**Provenance and attribution:** IMDb non-commercial datasets, as described in [IMDb's dataset documentation](https://developer.imdb.com/non-commercial-datasets/) and the upstream [IMDb project repository](https://github.com/chalischirag/project). Required acknowledgement: “Information courtesy of IMDb (https://www.imdb.com). Used with permission.” The file is not redistributed in this repository. The uploaded JSON was the input to the independent calculations above. The original source snapshot date is not documented.

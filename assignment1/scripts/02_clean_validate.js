@@ -21,7 +21,7 @@ function cleanRows(rows, key, label, validate, transform = x => x) {
 }
 function save(name, rows) { if (rows.length) dbx[name].insertMany(rows); }
 function titleCase(value) {
-  return String(value).trim().toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase());
+  return String(value).trim().toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 }
 function validDate(value) { const d = new Date(value); return !isNaN(d.getTime()) ? d : null; }
 

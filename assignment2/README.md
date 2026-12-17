@@ -67,4 +67,4 @@ The script is read-only: it does not insert, update or delete records. It prints
 
 ## Academic integrity and AI disclosure
 
-AI assistance was used to structure the analysis, draft and review MongoDB aggregation pipelines, and improve documentation. The dataset was inspected directly; reported reference calculations are identified as independent dataset checks rather than MongoDB execution evidence. The student must execute the MongoDB script, verify the output, and be able to explain every stage, metric, threshold and limitation.
+AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.

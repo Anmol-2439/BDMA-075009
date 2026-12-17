@@ -48,13 +48,13 @@ These examples reflect the cleaned schema. All values are fictional and generate
 
 ```javascript
 {
-  inventoryId: "INV-0001",
+  inventoryId: "INV-0003",
   productId: "PRD-001",
-  size: 6,
+  size: 8,
   location: "Delhi Store",
-  quantity: 0,
+  quantity: 10,
   reorderLevel: 8,
-  lastUpdated: ISODate("2026-11-01T00:00:00.000Z")
+  lastUpdated: ISODate("2026-11-03T00:00:00.000Z")
 }
 ```
 

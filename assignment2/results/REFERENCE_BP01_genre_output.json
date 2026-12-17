@@ -1,0 +1,8 @@
+[
+  {"genre":"Biography","totalTitles":2680,"avgRating":6.92,"avgVotes":6596,"totalVotes":17675944,"weightedRating":7.38,"strategicOpportunity":true},
+  {"genre":"History","totalTitles":2853,"avgRating":6.90,"avgVotes":3016,"totalVotes":8605630,"weightedRating":7.24,"strategicOpportunity":true},
+  {"genre":"Sport","totalTitles":1483,"avgRating":6.78,"avgVotes":3609,"totalVotes":5351783,"weightedRating":7.09,"strategicOpportunity":true},
+  {"genre":"Animation","totalTitles":3846,"avgRating":6.69,"avgVotes":5279,"totalVotes":20303298,"weightedRating":7.50,"strategicOpportunity":true},
+  {"genre":"Documentary","totalTitles":15144,"avgRating":7.19,"avgVotes":328,"totalVotes":4968239,"weightedRating":7.21,"strategicOpportunity":false},
+  {"genre":"Drama","totalTitles":40749,"avgRating":6.31,"avgVotes":4061,"totalVotes":165463641,"weightedRating":7.37,"strategicOpportunity":false}
+]

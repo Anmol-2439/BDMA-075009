@@ -1,68 +1,109 @@
-// Standardise, validate, deduplicate, and report. Run after 01_generate_raw_data.js.
+// Reproducible data cleaning and validation. Run after 01_generate_raw_data.js.
 const dbx = db.getSiblingDB("footwear_management");
 const summary = {};
-function normText(v) { return typeof v === "string" ? v.trim() : v; }
-function uniqueById(rows, key, label) {
- const seen = new Set(), accepted = [], rejected = [], duplicates = [];
- rows.forEach(r => {
-  if (!r || !r[key] || seen.has(r[key])) { rejected.push(r); if (r && r[key] && seen.has(r[key])) duplicates.push(r[key]); return; }
-  seen.add(r[key]); accepted.push(r);
- });
- summary[label] = {raw:rows.length, accepted:accepted.length, rejected:rejected.length, duplicates:duplicates.length};
- return accepted;
+const cleanNames = ["clean_suppliers","clean_products","clean_customers","clean_inventory","clean_orders","cleaning_reports"];
+cleanNames.forEach(name => dbx[name].deleteMany({}));
+
+function plain(doc) { const {_id, ...rest} = doc; return rest; }
+function cleanRows(rows, key, label, validate, transform = x => x) {
+  const seen = new Set(), accepted = [];
+  let duplicates = 0, invalid = 0;
+  rows.forEach(source => {
+    const row = plain(source);
+    if (!row[key] || seen.has(row[key])) { duplicates++; return; }
+    seen.add(row[key]);
+    if (!validate(row)) { invalid++; return; }
+    accepted.push(transform(row));
+  });
+  summary[label] = {raw: rows.length, accepted: accepted.length,
+    rejected: rows.length - accepted.length, duplicates, invalid};
+  return accepted;
 }
 function save(name, rows) { if (rows.length) dbx[name].insertMany(rows); }
-const rawSup = dbx.raw_suppliers.find().toArray().map(s => ({...s,name:normText(s.name),city:normText(s.city)}));
-let suppliers = uniqueById(rawSup,"supplierId","suppliers").filter(s => s.name && s.city);
-suppliers = suppliers.map(s => ({...s,city:s.city.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),phone:String(s.phone||""),active:Boolean(s.active)}));
-save("clean_suppliers",suppliers);
-const supplierIds = new Set(suppliers.map(s=>s.supplierId));
+function titleCase(value) {
+  return String(value).trim().toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase());
+}
+function validDate(value) { const d = new Date(value); return !isNaN(d.getTime()) ? d : null; }
 
-const categoryMap = {"sports":"Sports","sport shoes":"Sports","casual":"Casual","sandals":"Sandals","formal":"Formal","slippers":"Slippers"};
-let rawProducts = dbx.raw_products.find().toArray().map(p => ({
- ...p,name:normText(p.name),brand:normText(p.brand),category:categoryMap[String(p.category||"").trim().toLowerCase()]||String(p.category||"").trim(),
- mrp:Number(p.mrp),costPrice:Number(p.costPrice)
-}));
-let products = uniqueById(rawProducts,"productId","products").filter(p =>
- p.name && p.brand && categoryMap[String(p.category||"").toLowerCase()] &&
- supplierIds.has(p.supplierId) && Number.isFinite(p.mrp) && p.mrp>0 &&
- Number.isFinite(p.costPrice) && p.costPrice>0 && p.costPrice<=p.mrp &&
- Array.isArray(p.sizes) && p.sizes.length>0 && p.sizes.every(z=>Number.isInteger(Number(z))&&Number(z)>=3&&Number(z)<=12)
+const suppliers = cleanRows(
+  dbx.raw_suppliers.find().toArray(), "supplierId", "suppliers",
+  s => Boolean(s.name && String(s.name).trim() && s.city && String(s.city).trim()),
+  s => ({...s, name:String(s.name).trim(), city:titleCase(s.city),
+    phone:String(s.phone || ""), active:Boolean(s.active)})
 );
-products = products.map(p=>({...p,brand:p.brand.trim().replace(/\b\w/g,c=>c.toUpperCase()),sizes:[...new Set(p.sizes.map(Number))].sort((a,b)=>a-b),active:Boolean(p.active)}));
-save("clean_products",products);
-const productIds = new Set(products.map(p=>p.productId));
+save("clean_suppliers", suppliers);
+const supplierIds = new Set(suppliers.map(s => s.supplierId));
 
-const rawCust = dbx.raw_customers.find().toArray().map(c=>({...c,name:normText(c.name),city:normText(c.city),createdAt:new Date(c.createdAt)}));
-let customers = uniqueById(rawCust,"customerId","customers").filter(c=>c.name && c.city && !isNaN(c.createdAt.getTime()) && ["Retail","Online","Wholesale"].includes(c.segment));
-customers = customers.map(c=>({...c,city:c.city.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()),email:c.email?String(c.email).toLowerCase():null}));
-save("clean_customers",customers);
-const customerIds = new Set(customers.map(c=>c.customerId));
+const categoryMap = {sports:"Sports", "sport shoes":"Sports", casual:"Casual",
+  sandals:"Sandals", formal:"Formal", slippers:"Slippers"};
+const products = cleanRows(
+  dbx.raw_products.find().toArray(), "productId", "products",
+  p => {
+    const mrp = Number(p.mrp), cost = Number(p.costPrice);
+    const category = categoryMap[String(p.category || "").trim().toLowerCase()];
+    return Boolean(p.name && String(p.name).trim() && p.brand && String(p.brand).trim() &&
+      category && supplierIds.has(p.supplierId) && Number.isFinite(mrp) && mrp > 0 &&
+      Number.isFinite(cost) && cost > 0 && cost <= mrp && Array.isArray(p.sizes) &&
+      p.sizes.length > 0 && p.sizes.every(s => Number.isInteger(Number(s)) && Number(s) >= 3 && Number(s) <= 12));
+  },
+  p => ({...p, name:String(p.name).trim(), brand:titleCase(p.brand),
+    category:categoryMap[String(p.category).trim().toLowerCase()],
+    mrp:Number(p.mrp), costPrice:Number(p.costPrice),
+    sizes:[...new Set(p.sizes.map(Number))].sort((a,b)=>a-b), active:Boolean(p.active)})
+);
+save("clean_products", products);
+const productIds = new Set(products.map(p => p.productId));
 
-const rawInv = dbx.raw_inventory.find().toArray().map(i=>({...i,size:Number(i.size),quantity:Number(i.quantity),reorderLevel:Number(i.reorderLevel),lastUpdated:new Date(i.lastUpdated)}));
-let inventory = uniqueById(rawInv,"inventoryId","inventory").filter(i=>productIds.has(i.productId)&&Number.isInteger(i.size)&&i.size>=3&&i.size<=12&&Number.isInteger(i.quantity)&&i.quantity>=0&&Number.isInteger(i.reorderLevel)&&i.reorderLevel>=0&&!isNaN(i.lastUpdated.getTime()));
-inventory = inventory.map(i=>({...i,location:String(i.location).trim(),lastUpdated:i.lastUpdated}));
-save("clean_inventory",inventory);
+const customers = cleanRows(
+  dbx.raw_customers.find().toArray(), "customerId", "customers",
+  c => Boolean(c.name && String(c.name).trim() && c.city && String(c.city).trim() &&
+    validDate(c.createdAt) && ["Retail","Online","Wholesale"].includes(c.segment)),
+  c => ({...c, name:String(c.name).trim(), city:titleCase(c.city),
+    email:c.email ? String(c.email).trim().toLowerCase() : null,
+    createdAt:validDate(c.createdAt)})
+);
+save("clean_customers", customers);
+const customerIds = new Set(customers.map(c => c.customerId));
 
-const rawOrders = dbx.raw_orders.find().toArray().map(o=>({...o,orderDate:new Date(o.orderDate)}));
-let orders = uniqueById(rawOrders,"orderId","orders");
-orders = orders.filter(o=>customerIds.has(o.customerId)&&!isNaN(o.orderDate.getTime())&&["Placed","Packed","Shipped","Delivered","Cancelled"].includes(o.status));
-orders = orders.map(o=>{
- const items=(Array.isArray(o.items)?o.items:[]).map(it=>({...it,quantity:Number(it.quantity),unitPrice:Number(it.unitPrice),size:Number(it.size)}))
-  .filter(it=>productIds.has(it.productId)&&Number.isInteger(it.quantity)&&it.quantity>0&&Number.isInteger(it.size)&&it.size>=3&&it.size<=12&&Number.isFinite(it.unitPrice)&&it.unitPrice>0);
- return {...o,items};
-}).filter(o=>o.items.length>0);
-summary.orders.accepted=orders.length;
-summary.orders.rejected=summary.orders.raw-orders.length;
-save("clean_orders",orders);
+const inventory = cleanRows(
+  dbx.raw_inventory.find().toArray(), "inventoryId", "inventory",
+  i => Number.isInteger(Number(i.size)) && Number(i.size) >= 3 && Number(i.size) <= 12 &&
+    Number.isInteger(Number(i.quantity)) && Number(i.quantity) >= 0 &&
+    Number.isInteger(Number(i.reorderLevel)) && Number(i.reorderLevel) >= 0 &&
+    productIds.has(i.productId) && Boolean(i.location && String(i.location).trim()) &&
+    Boolean(validDate(i.lastUpdated)),
+  i => ({...i, size:Number(i.size), quantity:Number(i.quantity),
+    reorderLevel:Number(i.reorderLevel), location:String(i.location).trim(),
+    lastUpdated:validDate(i.lastUpdated)})
+);
+save("clean_inventory", inventory);
 
-const report={generatedAt:new Date(),collections:summary,notes:[
- "Duplicate identifiers are removed after the first occurrence.",
- "Recognised category aliases and text variants are standardised.",
- "Numeric strings are converted to numbers; invalid ranges and broken references are rejected.",
- "Order lines with invalid product references, sizes, quantities, or prices are removed; orders with no valid lines are rejected."
+const orders = cleanRows(
+  dbx.raw_orders.find().toArray(), "orderId", "orders",
+  o => customerIds.has(o.customerId) && Boolean(validDate(o.orderDate)) &&
+    ["Placed","Packed","Shipped","Delivered","Cancelled"].includes(o.status) &&
+    Array.isArray(o.items),
+  o => {
+    const items = o.items.map(item => ({...item, size:Number(item.size),
+      quantity:Number(item.quantity), unitPrice:Number(item.unitPrice)}))
+      .filter(item => productIds.has(item.productId) &&
+        Number.isInteger(item.size) && item.size >= 3 && item.size <= 12 &&
+        Number.isInteger(item.quantity) && item.quantity > 0 &&
+        Number.isFinite(item.unitPrice) && item.unitPrice > 0);
+    return {...o, orderDate:validDate(o.orderDate), items};
+  }
+).filter(o => o.items.length > 0);
+summary.orders.accepted = orders.length;
+summary.orders.rejected = summary.orders.raw - orders.length;
+save("clean_orders", orders);
+
+const report = {generatedAt:new Date(), collections:summary, notes:[
+  "The first occurrence of each business identifier is retained; later duplicates are rejected.",
+  "Text and recognised category aliases are standardised; numeric strings are converted to numbers.",
+  "Missing required fields, invalid ranges, invalid dates and broken references are rejected.",
+  "Invalid order line items are removed; an order with no remaining valid items is rejected."
 ]};
 dbx.cleaning_reports.insertOne(report);
-print("\n=== CLEANING SUMMARY ===");
-Object.keys(summary).forEach(k=>print(k+" => "+JSON.stringify(summary[k])));
+print("\\n=== CLEANING SUMMARY ===");
+Object.keys(summary).forEach(name => print(name + " => " + JSON.stringify(summary[name])));
 print("Cleaning report saved in footwear_management.cleaning_reports");

@@ -21,7 +21,7 @@ These counts were verified against the connected MongoDB Atlas database after ge
 | Duplicate business identifiers | Retain first occurrence; reject later duplicates. |
 | Missing supplier/product/customer names | Reject records with missing required values. |
 | Category spelling/case variants | Map recognised aliases to canonical categories. |
-| City and brand casing | Trim and standardise text. |
+| City casing | Trim and standardise text. |
 | Numeric strings | Convert prices, sizes and quantities to numeric values when valid. |
 | Invalid size / negative stock / invalid price | Reject records or invalid order lines. |
 | Broken supplier/product/customer references | Reject the orphaned product, inventory row or order. |

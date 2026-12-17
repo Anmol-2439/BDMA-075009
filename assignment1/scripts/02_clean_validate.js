@@ -95,6 +95,7 @@ const orders = cleanRows(
 ).filter(o => o.items.length > 0);
 summary.orders.accepted = orders.length;
 summary.orders.rejected = summary.orders.raw - orders.length;
+summary.orders.invalid = summary.orders.rejected - summary.orders.duplicates;
 save("clean_orders", orders);
 
 const report = {generatedAt:new Date(), collections:summary, notes:[

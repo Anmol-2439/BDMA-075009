@@ -5,7 +5,11 @@ The working IMDb cleaned collection is referenced from [Chirag Chalisgaonkar's p
 
 The upstream project documents a matched 100,000-title sample from IMDb's official non-commercial `title.basics` and `title.ratings` datasets, joined by `tconst`. The stated sample has 75,257 movies and 24,743 TV series and was selected with seed 42. The exact IMDb source snapshot date is not specified.
 
-Official source and terms: https://developer.imdb.com/non-commercial-datasets/
+Official source and terms: https://developer.imdb.com/non-commercial-datasets/. IMDb's help guidance says the datasets are for personal and non-commercial use, subject to its terms, and requires the acknowledgement: “Information courtesy of IMDb (https://www.imdb.com). Used with permission.” The upstream project is a provenance reference, not a separate licence for the underlying IMDb data. Do not commit or redistribute the source JSON.
+
+## Scope and limitations
+
+The file contains a sampled 100,000 rated movie/TV-series titles, not the full IMDb catalogue. The extraction/snapshot date is not documented. `startYear` describes title release/start year; it is not a timestamp for when the record was observed. The sample's `startYear` values span 1894–2026. No time-trend claim is made.
 
 ## Fields
 

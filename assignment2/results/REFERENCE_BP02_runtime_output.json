@@ -1,0 +1,6 @@
+[
+  {"titleType":"movie","runtimeCategory":"121-180 minutes","totalTitles":6940,"avgRating":6.51,"avgVotes":14665,"highRated":799,"highRatedPercentage":11.51,"totalVotes":101773989},
+  {"titleType":"tvSeries","runtimeCategory":"40-89 minutes","totalTitles":5471,"avgRating":6.78,"avgVotes":4211,"highRated":891,"highRatedPercentage":16.29,"totalVotes":23038936},
+  {"titleType":"movie","runtimeCategory":"Unknown","totalTitles":6381,"avgRating":6.29,"avgVotes":37,"highRated":1089,"highRatedPercentage":17.07,"totalVotes":238033},
+  {"titleType":"tvSeries","runtimeCategory":"Unknown","totalTitles":11752,"avgRating":6.78,"avgVotes":182,"highRated":2703,"highRatedPercentage":23.00,"totalVotes":2139686}
+]

@@ -153,3 +153,13 @@ MongoDB aggregation can help structure content portfolio decisions by combining 
 4. Chalisgaonkar, C., [IMDb Strategic Entertainment Portfolio Analytics project repository](https://github.com/chalischirag/project), including dataset documentation and exploratory analysis.
 
 **Academic integrity note:** the dataset and source-project documentation are attributed. The source-project summary figures are clearly identified as such. The student must run the script against the imported collection, retain the actual output and screenshots, and be prepared to explain the query logic and limitations.
+
+
+## 9. Output provenance and final verification
+
+The numeric findings in Sections 4 and 5 are reference findings published in the upstream IMDb project. The source repository contains machine-readable outputs for genre performance and runtime performance, which are included in `results/REFERENCE_BP01_genre_output.json` and `results/REFERENCE_BP02_runtime_output.json`. They are useful for checking whether the local run is consistent, but they are not represented as a fresh execution from this individual assignment repository.
+
+The source repository's `01_Data/Cleaned_Data/README.md` currently states that the dataset file upload is pending, although a ZIP archive is present in that folder. The archive must therefore be inspected after download. If it does not contain the cleaned JSON export, the data owner must provide the export before the assignment can be honestly described as fully executed. The local query script includes data-quality checks and prints the outputs needed for the final evidence.
+
+IMDb's source datasets are supplied for non-commercial use subject to IMDb's current terms and the notice/licence packaged with the files. This repository does not copy the source data. Retain IMDb attribution where required and do not redistribute the dataset.
+

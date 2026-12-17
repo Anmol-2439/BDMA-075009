@@ -23,7 +23,8 @@ The uploaded cleaned JSON export is based on IMDb's non-commercial title dataset
 - **TV series:** 24,743
 - **Unit of analysis:** one rated movie or TV-series title
 - **Logical key:** `tconst`, the IMDb title identifier
-- **Source snapshot date:** not documented
+- **Source snapshot / extraction date:** not documented; the analysis is cross-sectional and does not claim to represent a specific current period.
+- **Population covered:** the 100,000 sampled rated movie and TV-series records in this file, not the complete IMDb catalogue.
 
 The uploaded JSON was directly inspected. Its observed profile and data-quality checks are recorded in [VERIFIED_RESULTS.md](../results/VERIFIED_RESULTS.md). The source data is not copied into this repository; see the import instructions in the assignment README.
 
@@ -58,9 +59,11 @@ For a content-acquisition or streaming-platform manager, which genres combine au
 ### Method
 The aggregation filters to numeric ratings, positive vote counts and a non-empty genre array. It then unwinds genres so a multi-genre title contributes to each applicable genre, groups by genre and calculates volume and engagement/satisfaction metrics.
 
-The pipeline applies a minimum of 500 titles per genre. This is an exploratory stability screen, not a universal statistical rule. Vote-weighted rating is calculated as:
+The pipeline applies a minimum of 500 titles per genre before displaying the group. This is an exploratory stability screen, not a universal statistical rule. A multi-genre title is counted once in each genre, so genre title counts overlap and must not be added to estimate unique titles. Vote-weighted rating is calculated as:
 
 `sum(averageRating × numVotes) / sum(numVotes)`
+
+Average votes is the arithmetic mean of `numVotes` across titles in the group; total votes is the sum. The vote-weighted rating is a weighted descriptive metric, not an independent satisfaction measure.
 
 This gives more weight to titles with more votes; it should be read alongside the unweighted average because highly popular titles can dominate a weighted measure.
 
@@ -104,7 +107,7 @@ The pipeline filters to movies and TV series with numeric ratings and vote count
 - high-rated share (high-rated titles divided by titles in the group, multiplied by 100);
 - total votes.
 
-Separating movies from series avoids comparing unlike formats as if their runtimes had identical meanings. The 8.0 threshold is a descriptive cut-off, not a claim that all titles above it are commercially successful.
+Separating movies from series avoids comparing unlike formats as if their runtimes had identical meanings. The 8.0 threshold is a descriptive cut-off, not a claim that all titles above it are commercially successful. High-rated share is `highRatedTitles / titleCount × 100`; the denominator is the titles in the same format/runtime group that pass the rating and vote filters.
 
 ### Findings from the uploaded JSON
 
@@ -159,7 +162,7 @@ MongoDB aggregation can support content portfolio decisions by combining title v
 
 ## 8. References
 
-1. IMDb, [Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/).
+1. IMDb, [Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/). Required acknowledgement: “Information courtesy of IMDb (https://www.imdb.com). Used with permission.”
 2. IMDb, [Title basics TSV](https://datasets.imdbws.com/title.basics.tsv.gz).
 3. IMDb, [Title ratings TSV](https://datasets.imdbws.com/title.ratings.tsv.gz).
 4. Chalisgaonkar, C., [IMDb Strategic Entertainment Portfolio Analytics project repository](https://github.com/chalischirag/project), including dataset documentation and exploratory analysis.

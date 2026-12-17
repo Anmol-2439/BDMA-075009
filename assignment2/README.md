@@ -13,11 +13,12 @@ This assignment uses a cleaned IMDb dataset of 100,000 movie and TV-series title
 - **Original source:** [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/), using title basics and ratings joined by `tconst`.
 - **Unit of observation:** one rated movie or TV-series title.
 - **Observed composition:** 75,257 movies and 24,743 TV series.
-- **Snapshot date:** not documented by the upstream project.
+- **Snapshot date / extraction date:** not documented by the upstream project; this is a fixed 100,000-record sample, not a live IMDb feed.
+- **File size:** 39,129,755 bytes. SHA-256: `bda444cd1cd2fe4fbc996d675759ec917e9ba895588093657bb0affa4cae5535`.
 
-The JSON export was inspected directly for this assignment. It contains 100,000 records and the fields documented in [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md). The source dataset is not committed to this repository because IMDb's non-commercial terms and redistribution restrictions must be respected. Retain the original file locally for import.
+The JSON export was inspected directly for this assignment. It contains 100,000 records and the fields documented in [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md). Verify the local file with `shasum -a 256 IMDb_BDMA.imdb_cleaned.json` (macOS) or `sha256sum IMDb_BDMA.imdb_cleaned.json` (Linux) against the checksum above. The source dataset is not committed to this repository because IMDb's non-commercial terms and redistribution restrictions must be respected. Retain the original file locally for import.
 
-IMDb's non-commercial datasets are subject to IMDb's current terms and the notice/licence supplied with the files. Use only for permitted non-commercial academic analysis, retain required IMDb attribution, and do not republish the source dataset.
+**Usage and attribution:** IMDb states that its datasets are for personal and non-commercial use, subject to its terms, and that the data must not be republished or redistributed. This repository therefore does not contain the JSON file. Keep the source file for your own permitted academic analysis only, do not upload it to GitHub or share it, and review the current terms before use. Include IMDb's required acknowledgement in your report: *“Information courtesy of IMDb (https://www.imdb.com). Used with permission.”* The upstream GitHub project is cited for provenance; it does not grant additional rights to IMDb data.
 
 ## Business problems
 
@@ -62,7 +63,7 @@ mongosh "$MONGODB_URI/IMDb_BDMA" --file assignment2/scripts/01_business_analysis
 
 The script is read-only: it does not insert, update or delete records. It prints the dataset profile, validation checks, BP01 genre aggregation, BP02 runtime aggregation and format-level reconciliation.
 
-**Execution-status note:** the uploaded JSON was inspected and the reported dataset metrics were independently calculated from its actual records. The MongoDB JavaScript script is provided for reproducible execution; this repository does not claim that a MongoDB shell/Atlas run was performed in this session. Run it against your imported collection and retain the terminal output/screenshots before submission.
+**Execution-status note (important):** the uploaded JSON was inspected and the reported dataset metrics were independently calculated from its actual records. A live MongoDB shell/Atlas execution has not yet been captured. Therefore, this repository is prepared for execution but is **not fully submission-ready until you run the script against the imported collection, save the actual output, and verify that it reconciles with the independent checks**. Do not submit a blank or fabricated execution log.
 
 ## Academic integrity and AI disclosure
 

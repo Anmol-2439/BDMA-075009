@@ -35,4 +35,6 @@ The script is read-only. It runs the dataset profile and validation checks, BP01
 
 ## 4. Result provenance
 
+IMDb requires the following acknowledgement for permitted non-commercial use: “Information courtesy of IMDb (https://www.imdb.com). Used with permission.” Do not upload the source JSON or redistribute it through this repository. Review IMDb's current terms before using the data.
+
 `VERIFIED_RESULTS.md` contains checks and aggregate metrics independently calculated from the actual uploaded JSON file. These results are a dataset-level cross-check, **not proof of a MongoDB shell/Atlas execution**. Run the provided MongoDB script and save your own terminal output/screenshots. Do not describe the independent calculations as a MongoDB run.

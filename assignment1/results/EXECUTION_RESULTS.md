@@ -52,6 +52,26 @@ The query identified 14 size/location rows where quantity was less than or equal
 
 May does not appear because there were no qualifying non-cancelled order line items in that month after cleaning.
 
+
+### Customer segments
+| Segment | Customers |
+|---|---:|
+| Retail | 3 |
+| Online | 3 |
+| Wholesale | 2 |
+
+### Distinct sizes in the product catalogue
+The aggregation returned UK sizes 3 through 12 (10 distinct values).
+
+### Relationship-aware order query
+The `$lookup` from `clean_orders` to `clean_customers` successfully returned 8 valid order/customer pairs and calculated order value as the sum of quantity multiplied by unit price for each line item.
+
+### Explain plan
+The indexed stock-threshold query (`quantity <= 8`) used an `IXSCAN` on `quantity_1_reorderLevel_1` in the connected Atlas database. This is evidence of index use for that threshold filter; the exact plan may differ after a fresh local import.
+
+### CRUD demonstration
+An isolated temporary document was inserted with quantity 5, updated to quantity 7, read back successfully, and deleted. The business collections were not modified by this demonstration.
+
 ## 3. Interpretation
 - Sports is the largest product category in this small sample (3 of 8 products).
 - The low-stock query identifies specific size/location combinations requiring replenishment review; it does not mean every product is low on stock.

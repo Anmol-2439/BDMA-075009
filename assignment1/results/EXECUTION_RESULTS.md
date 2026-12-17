@@ -27,6 +27,15 @@ The raw data deliberately includes one duplicate identifier in each collection. 
 | PRD-001 | Everyday Runner | 2,499 |
 | PRD-005 | Kids Play Shoe | 1,599 |
 
+### Products priced below INR 2,000, sorted by MRP ascending
+
+| Product | Category | MRP (INR) |
+|---|---|---:|
+| Home Soft Slipper | Slippers | 499 |
+| Daily Comfort Sandal | Sandals | 1,299 |
+| Kids Play Shoe | Sports | 1,599 |
+| Weekend Slip-on | Casual | 1,899 |
+
 ### Product count by category
 
 | Category | Products |

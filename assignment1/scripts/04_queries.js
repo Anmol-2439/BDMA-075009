@@ -45,7 +45,7 @@ print("\\n9) Distinct sizes held for active products");
 printjson(dbx.clean_products.aggregate([{$unwind:"$sizes"},{$group:{_id:"$sizes"}},{$sort:{_id:1}}]).toArray());
 
 print("\\n10) Explain plan for low-stock lookup (inspect IXSCAN/COLLSCAN and executionStats)");
-printjson(dbx.clean_inventory.find({$expr:{$lte:["$quantity","$reorderLevel"]}}).explain("executionStats"));
+printjson(dbx.clean_inventory.find({quantity:{$lte:8}}).explain("executionStats"));
 
 print("\\n11) CRUD demonstration in an isolated temporary collection");
 dbx.query_demo.deleteMany({});

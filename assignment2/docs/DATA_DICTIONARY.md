@@ -29,3 +29,19 @@ Official source and terms: https://developer.imdb.com/non-commercial-datasets/
 The upstream project describes numeric type standardisation, genre conversion to an array, and runtime-band derivation. Missing values are retained as null/unknown rather than filled with invented values. Runtime bands: under 40, 40–89, 90–120, 121–180, 181–300, extended above 300, and Unknown.
 
 IMDb votes are an engagement proxy, not actual viewership. Ratings and votes are observational. The upstream documentation says the sample snapshot date and eligible population count are not confirmed. Check IMDb's current terms before redistributing raw or derived records.
+
+## Data validity and missing-value rules
+
+| Field | Expected values / units | Missing-value handling |
+|---|---|---|
+| `tconst` | Non-empty IMDb title ID string; unique in the joined sample | Required; duplicate or absent IDs must be investigated |
+| `titleType` | `movie` or `tvSeries` for this assignment | Required for the two analyses |
+| `isAdult` | Integer 0 or 1 | Preserve source value; do not infer |
+| `startYear` | Integer year when supplied | Null remains unknown |
+| `runtimeMinutes` | Positive integer minutes when supplied | Null/absent is retained and grouped as Unknown |
+| `genres` | Array of genre strings | Null/absent titles are excluded from genre analysis, not assigned a made-up genre |
+| `averageRating` | Numeric value from 0 to 10 | Required for rating comparisons; invalid/out-of-range values are flagged |
+| `numVotes` | Non-negative integer vote count | Required for engagement comparisons; no vote count is imputed |
+| `runtimeCategory` | Derived string band | Missing value is treated as Unknown in the runtime analysis |
+
+The script checks duplicate `tconst` values, missing identifiers, missing runtime/genre/year values, rating range, negative vote counts, unsupported title types, and BSON field types. It reports the results rather than silently deleting or imputing records.

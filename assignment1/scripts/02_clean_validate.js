@@ -46,7 +46,7 @@ const products = cleanRows(
       Number.isFinite(cost) && cost > 0 && cost <= mrp && Array.isArray(p.sizes) &&
       p.sizes.length > 0 && p.sizes.every(s => Number.isInteger(Number(s)) && Number(s) >= 3 && Number(s) <= 12));
   },
-  p => ({...p, name:String(p.name).trim(), brand:titleCase(p.brand),
+  p => ({...p, name:String(p.name).trim(), brand:String(p.brand).trim(),
     category:categoryMap[String(p.category).trim().toLowerCase()],
     mrp:Number(p.mrp), costPrice:Number(p.costPrice),
     sizes:[...new Set(p.sizes.map(Number))].sort((a,b)=>a-b), active:Boolean(p.active)})

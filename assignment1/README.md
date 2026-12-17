@@ -78,4 +78,4 @@ Supplier, product, customer, inventory and order records are separate because th
 The dataset is small and synthetic. It demonstrates database design and preparation rather than proving actual market demand. It does not model returns, GST, discounts, stock transfers, reservations or concurrent point-of-sale updates. Explain-plan details depend on server version, indexes and data volume.
 
 ## Academic integrity
-AI assistance was used to structure and explain parts of the project and to review MongoDB scripts. The student should run the scripts in their own environment, understand the commands and be prepared to explain every design decision and result.
+AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
